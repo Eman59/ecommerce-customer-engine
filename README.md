@@ -62,6 +62,226 @@ or
 
 This will open the Jupyter Notebook software and project file in your browser.
 
+### Streamlit Web App
+
+You can also run the interactive web app:
+
+```powershell
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+### Customer Intelligence and Targeting Engine
+
+The web app includes a real decision-support layer:
+
+- Lifecycle stages (New Customer, Active, Loyal, At Risk, Low Engagement)
+- Engagement and opportunity scores (0-100, percentile-based)
+- Category concentration and breadth signals
+- Recommended campaign actions per customer
+- Target list builder for retain, win back, upsell, cross sell, VIP, activation
+- Customer profile lookup and downloadable target lists
+- Slide-ready executive summary with business KPIs and exportable summary tables
+
+This is designed to be interview-ready: it translates analytics into actions.
+
+## Deployment
+
+This repo is ready for:
+
+- Streamlit Cloud
+- Hugging Face Spaces
+
+If you deploy it, point the app entry file to `app.py` and use the packages in `requirements.txt`.
+The `.streamlit/config.toml` file already includes a light theme and headless server defaults.
+
+
+## Interview Playbook
+
+Use this section as your live presentation script.
+
+### 1. One-Minute Pitch
+
+You can describe the project like this:
+
+> I built a customer intelligence and targeting engine for an ecommerce dataset. It starts by clustering products from descriptions, then builds customer features from purchase behavior, and finally turns those signals into business actions like retain, win-back, upsell, and VIP targeting.
+
+The key idea is that this is not just segmentation. It is a decision-support system for marketing.
+
+### 2. What Problem It Solves
+
+The business problem is simple:
+
+- The ecommerce team has a lot of transaction data
+- Raw data alone does not tell them who to target
+- Marketing needs a ranked list of customers and a reason for each recommendation
+
+This project solves that by converting transactions into:
+
+- customer segments
+- customer scores
+- lifecycle stages
+- campaign actions
+- exportable audience lists
+
+### 3. Recommended Demo Flow
+
+Show the app in this order:
+
+1. `Executive Overview`
+2. `Targeting Engine`
+3. `Product Intelligence`
+4. `Customer Segmentation`
+5. `Model Lab`
+6. `Prediction`
+
+That order works well because it goes from business value to technical proof.
+
+### 4. What To Say On Each Screen
+
+#### Executive Overview
+
+Show this first.
+
+Say:
+
+- "This screen gives the business summary in one place."
+- "It shows the number of customers analyzed, VIP customers, at-risk customers, and high-potential customers."
+- "I also export a slide-ready KPI table so it can be used directly in a presentation."
+
+Use this screen to establish business value before explaining the algorithm.
+
+#### Targeting Engine
+
+This is the most important screen for an interview.
+
+Say:
+
+- "This is the action layer."
+- "Customers are scored on value, engagement, freshness, and category breadth."
+- "I convert those scores into lifecycle stages like VIP, Loyal, At Risk, and High Potential."
+- "Then I generate a recommended campaign action for each customer."
+
+Show the filter dropdown and explain that each objective creates a different audience:
+
+- `retain` targets valuable customers worth protecting
+- `win back` targets at-risk customers
+- `upsell` targets customers with growth potential
+- `cross sell` targets category specialists and broad buyers
+- `high value` targets the highest spenders
+- `vip` targets the premium audience
+- `activation` targets new or low-engagement customers
+
+Then show the lookup box for a single `CustomerID`.
+
+Explain that this lets a marketer inspect one customer, not just a segment.
+
+#### Product Intelligence
+
+Say:
+
+- "I grouped product descriptions into clusters so the company can see what kinds of products people buy."
+- "This creates product categories from text using TF-IDF and KMeans."
+- "It gives me interpretable category names, top keywords, and a word cloud."
+
+This is useful because it connects product behavior to customer behavior.
+
+#### Customer Segmentation
+
+Say:
+
+- "Here I aggregate transaction behavior into customer-level features."
+- "I use recency, frequency, monetary value, number of products, and category concentration."
+- "Then I cluster customers into 11 groups and visualize them with PCA."
+
+This screen is where you explain the core feature engineering.
+
+#### Model Lab
+
+Say:
+
+- "I compare several classifiers to see which one predicts customer segment best."
+- "The goal is not just accuracy. I want a model that is stable and explainable."
+- "The best model is shown here with a confusion matrix."
+
+This screen shows that you evaluated the segmentation signal instead of stopping at clustering.
+
+#### Prediction
+
+Say:
+
+- "This is the practical use case."
+- "A user can enter a basket profile for a new customer and the app predicts the segment."
+- "That makes the project useful for future customers, not only historical analysis."
+
+### 5. How The Code Maps To The UI
+
+When asked about code, connect each tab to the file that powers it.
+
+- [app.py](C:/Workspace/E-Commerce-Customer-Segmentation-Project/app.py)
+  - Streamlit UI and tab layout
+  - executive summary cards
+  - export buttons
+  - customer lookup
+
+- [src/data.py](C:/Workspace/E-Commerce-Customer-Segmentation-Project/src/data.py)
+  - dataset loading
+  - cleaning
+  - zip fallback
+
+- [src/features.py](C:/Workspace/E-Commerce-Customer-Segmentation-Project/src/features.py)
+  - product clustering from descriptions
+  - customer feature engineering
+  - customer cluster generation
+
+- [src/intelligence.py](C:/Workspace/E-Commerce-Customer-Segmentation-Project/src/intelligence.py)
+  - customer scores
+  - lifecycle stages
+  - campaign actions
+  - target selection logic
+
+- [src/models.py](C:/Workspace/E-Commerce-Customer-Segmentation-Project/src/models.py)
+  - classifier benchmarking
+  - accuracy and F1 comparison
+  - confusion matrices
+
+- [src/viz.py](C:/Workspace/E-Commerce-Customer-Segmentation-Project/src/viz.py)
+  - country distribution
+  - word cloud
+
+### 6. The Business Story Behind The Engine
+
+If the interviewer asks why you built it this way, say:
+
+- "I intentionally used explainable scoring rather than a black-box recommendation system."
+- "Marketing teams need to know why a customer is being targeted."
+- "The scores make the model easy to defend, and the actions make it easy to use."
+
+That is the strongest framing for this project.
+
+### 7. A Simple Closing Statement
+
+Use this at the end of your demo:
+
+> This project takes raw ecommerce transactions and turns them into an actionable marketing system. It does not just segment customers, it tells the business who to target, why to target them, and what action to take next.
+
+### 8. Short Answers To Likely Questions
+
+- “Why clustering?”
+  - To discover natural groups in products and customer behavior without assuming the labels first.
+
+- “Why scores instead of only segments?”
+  - Scores make the output actionable and prioritizable for marketing.
+
+- “Why a separate intelligence layer?”
+  - Because business users need ranked audiences and recommendations, not just charts.
+
+- “Why did you include export buttons?”
+  - So the outputs can be used immediately in slide decks and campaign planning.
+
+- “What makes this interview-ready?”
+  - The app shows business impact, technical depth, and a direct path from analysis to action.
+
 
 # Data Exploration
 
